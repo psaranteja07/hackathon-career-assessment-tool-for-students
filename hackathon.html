@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Career Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #cfe9ff; /* light blue background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px;
+      background: #fdfdff;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      padding: 40px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* ---------- LOGIN PAGE ---------- */
+
+    .login-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 40px 10px;
+    }
+
+    .login-title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .login-subtitle {
+      color: #555;
+      max-width: 450px;
+    }
+
+    .login-card {
+      margin-top: 10px;
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #c5d5f0;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #457bff;
+      box-shadow: 0 0 0 3px rgba(69, 123, 255, 0.18);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #457bff, #7a5cff);
+      color: white;
+      box-shadow: 0 8px 16px rgba(69, 123, 255, 0.4);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(69, 123, 255, 0.5);
+    }
+
+    .error-text {
+      color: #d20000;
+      font-size: 0.86rem;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    /* ---------- DASHBOARD PAGE ---------- */
+
+    .dashboard-header {
+      margin-bottom: 30px;
+    }
+
+    .dashboard-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dashboard-subtitle {
+      color: #555;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: 26px 24px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-icon {
+      font-size: 44px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 0.92rem;
+      max-width: 260px;
+    }
+
+    .card-purple {
+      background: linear-gradient(135deg, #6a5af9, #9c6bff);
+    }
+
+    .card-pink {
+      background: linear-gradient(135deg, #ff6fa5, #ff9f7b);
+    }
+
+    .card-blue {
+      background: linear-gradient(135deg, #2cc4ff, #00a0ff);
+    }
+
+    .card-green {
+      background: linear-gradient(135deg, #00d19f, #00c3ff);
+    }
+
+    .card-yellow {
+      background: linear-gradient(135deg, #ffb347, #ffd452);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .subjects-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .subject-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid #b7cfff;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      cursor: default;
+    }
+
+    @media (max-width: 700px) {
+      .app-container {
+        padding: 28px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ===== LOGIN VIEW ===== -->
+    <div id="loginView">
+      <div class="login-wrapper">
+        <h1 class="login-title">Welcome to Career Assessment Portal</h1>
+        <p class="login-subtitle">
+          Sign in to access your course materials, take quizzes, and view your
+          interview selections.
+        </p>
+
+        <div class="login-card">
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="username">Email / Username</label>
+              <input
+                type="text"
+                id="username"
+                placeholder="Enter your email or username"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <div id="errorText" class="error-text"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <div id="dashboardView" class="hidden">
+      <header class="dashboard-header">
+        <h2 class="dashboard-title">Student Dashboard</h2>
+        <p class="dashboard-subtitle">
+          Quickly access your course notes, exams, interview schedules, and quiz
+          performance.
+        </p>
+      </header>
+
+      <section class="cards-grid">
+        <div class="card card-purple">
+          <div class="card-icon">📚</div>
+          <div class="card-title">Subject Course Notes</div>
+          <div class="card-text">
+            Access course materials for your selected subjects.
+          </div>
+        </div>
+
+        <div class="card card-pink">
+          <div class="card-icon">📝</div>
+          <div class="card-title">Take an Exam on Completed Subject</div>
+          <div class="card-text">
+            Take quizzes on your selected subjects (4 quizzes per subject).
+          </div>
+        </div>
+
+        <div class="card card-blue">
+          <div class="card-icon">💼</div>
+          <div class="card-title">Interview Selected Students</div>
+          <div class="card-text">
+            View and manage interview schedules.
+          </div>
+        </div>
+
+        <div class="card card-green">
+          <div class="card-icon">🏢</div>
+          <div class="card-title">No. of Companies You're Selected</div>
+          <div class="card-text">
+            View companies where you ha
